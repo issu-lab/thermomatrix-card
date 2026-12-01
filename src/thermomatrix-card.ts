@@ -21,7 +21,7 @@ import type {
   ThermoMatrixConfig,
 } from "./types";
 
-const VERSION = "1.5.0";
+const VERSION = "1.5.1";
 const WORKING_ACTIONS = new Set(["heating", "cooling", "drying", "fan"]);
 const WHEEL_CHARACTERS = [" ", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
@@ -485,7 +485,8 @@ export class ThermoMatrixCard extends LitElement {
       <ha-card
         class=${`${dark ? "dark " : ""}display-font-${this._config
           .display_font ?? "lcd"} display-size-${this._config
-          .display_size ?? "standard"}`}
+          .display_size ?? "standard"} display-theme-${this._config
+          .display_theme ?? "state"}`}
         style=${`--tm-border-color:${
           dynamicBorder ? modeColor : "var(--tm-neutral-border)"
         };--tm-card-shadow:${shadow};`}
@@ -524,7 +525,9 @@ export class ThermoMatrixCard extends LitElement {
           const label = this._translateValue(mode);
           return html`
             <button
-              class="mode-button ${climate.state === mode ? "active" : ""}"
+              class="mode-button ${mode === "off" ? "mode-off" : ""} ${
+                climate.state === mode ? "active" : ""
+              }"
               style=${`--button-color:${color}`}
               title=${label}
               aria-label=${label}
@@ -795,11 +798,15 @@ export class ThermoMatrixCard extends LitElement {
 
     const activePreset = String(climate.attributes.preset_mode ?? "");
     const dark = this.hass.themes?.darkMode === true;
+    const activePresetColor = this._modeColor(climate.state, dark);
     return html`
       <div
         class="button-grid button-grid-presets label-${this._config
           .preset_button_labels ?? "auto"}"
-        style=${`--columns:${Math.min(presets.length, 5)}`}
+        style=${`--columns:${Math.min(
+          presets.length,
+          5,
+        )};--active-preset-color:${activePresetColor}`}
       >
         ${presets.map((preset) => {
           const meta = PRESET_META[preset] ?? {

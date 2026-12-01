@@ -84,6 +84,59 @@ export const thermoMatrixStyles = css`
       inset 0 0 12px color-mix(in srgb, white 8%, transparent);
   }
 
+  ha-card.display-theme-classic_green button,
+  ha-card.dark.display-theme-classic_green button {
+    border-color: rgba(57, 72, 50, 0.28);
+    color: #485642;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  ha-card.display-theme-classic_green button.active,
+  ha-card.dark.display-theme-classic_green button.active {
+    border-color: rgba(42, 54, 37, 0.42);
+    color: inherit;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  ha-card.display-theme-classic_green button ha-icon {
+    color: #52604b;
+    transition: color 0.2s ease, filter 0.2s ease;
+  }
+
+  ha-card.display-theme-classic_green .mode-button.active ha-icon {
+    color: var(--button-color);
+    filter: drop-shadow(
+      0 0 3px color-mix(in srgb, var(--button-color) 38%, transparent)
+    );
+  }
+
+  ha-card.display-theme-classic_green .mode-button.mode-off.active {
+    border-color: rgba(17, 24, 15, 0.48);
+  }
+
+  ha-card.display-theme-classic_green .mode-button.mode-off.active ha-icon {
+    color: #11180f;
+    filter: none;
+  }
+
+  ha-card.display-theme-classic_green .button-grid-presets button.active ha-icon {
+    color: var(--active-preset-color);
+    filter: drop-shadow(
+      0 0 3px color-mix(
+          in srgb,
+          var(--active-preset-color) 32%,
+          transparent
+        )
+    );
+  }
+
+  ha-card.display-theme-classic_green button .button-label,
+  ha-card.dark.display-theme-classic_green button .button-label {
+    color: #3d4938;
+  }
+
   .mode-button {
     min-height: 58px;
   }

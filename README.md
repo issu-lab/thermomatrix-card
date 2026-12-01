@@ -24,13 +24,13 @@ ThermoMatrix provides a clear climate control interface with seven-segment tempe
 | **Recommended for production** | ✅ Yes |
 | **Setup difficulty** | 🟢 Beginner |
 | **Documentation** | ✅ Complete |
-| **Current version** | `1.5.0` |
+| **Current version** | `1.5.1` |
 
 > [!NOTE]
 > **Beginner setup:** on Home Assistant 2026.11 or later, installation is handled by Marketplace. After adding the custom repository, select a climate entity in the visual card editor.
 
 > [!NOTE]
-> Version 1.5.0 prepares ThermoMatrix for Home Assistant 2026.11 Marketplace, updates card suggestions to the current Home Assistant API and adds standard or large LCD sizing plus an optional classic green LCD theme. ThermoPilot status autodiscovery and manual overrides remain supported.
+> Version 1.5.1 refines the classic green LCD theme with neutral transparent buttons, state-colored active icons and a darker `OFF` control. Large display sizing, Marketplace compatibility and ThermoPilot status autodiscovery remain supported.
 
 ---
 
@@ -263,8 +263,8 @@ display_size: large
 ```
 
 All three display fonts remain available in both sizes. The optional classic
-theme keeps a fixed old-style green LCD while the state-colored card border and
-active power button continue to behave normally:
+theme keeps a fixed old-style green LCD while the state-colored card border
+continues to behave normally:
 
 ```yaml
 display_theme: classic_green
@@ -272,6 +272,11 @@ border_mode: state
 ```
 
 Available display themes are `state` and `classic_green`.
+
+With `classic_green`, buttons remain transparent and neutral. Only the active
+HVAC icon uses its mode color, while `OFF` is rendered nearly black. The active
+preset icon follows the current HVAC mode color; inactive preset and HVAC icons
+remain muted. The `state` display theme keeps the original filled-button style.
 
 ### Recommended companion: ThermoPilot
 

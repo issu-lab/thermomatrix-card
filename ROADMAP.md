@@ -62,6 +62,6 @@
 
 ## Verifiche aperte
 
-- Validare la release 1.5.0 su un'istanza Home Assistant 2026.11, includendo
+- Validare la release 1.5.1 su un'istanza Home Assistant 2026.11, includendo
   aggiunta tramite Marketplace, aggiornamento, suggerimento automatico della
   card per un'entità `climate` e resa `large` su tablet o wall display.
